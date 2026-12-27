@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment Page</title>
+<style>
+  body{margin:0;background:#525659;font-family:sans-serif;text-align:center}
+  #bar{color:#fff;padding:10px;font-size:15px}
+  canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+  #msg{color:#fff;padding:30px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div id="bar"></div>
+<div id="msg">Loading page…</div>
+<canvas id="c" style="display:none"></canvas>
+<script>
+const q=new URLSearchParams(location.search);
+const files={"Sensor.pdf":"Sensor & IoT System","Surveillance_Lab_Reports_Edited.pdf":"Surveillance Security System","Database_Management_Lab_Reports_Edited.pdf":"Database Management"};
+const f=q.get("f"), p=parseInt(q.get("p")||"1",10);
+if(!files[f]||!(p>=1)){document.getElementById("msg").textContent="Page not found.";}
+else{
+  document.title=files[f]+" — Page "+p;
+  document.getElementById("bar").textContent=files[f]+" · Page "+p;
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const url="https://raw.githubusercontent.com/mdadnan-cst/Assignment-/main/"+f;
+  pdfjsLib.getDocument(url).promise.then(doc=>{
+    if(p>doc.numPages)throw new Error("no page");
+    return doc.getPage(p);
+  }).then(page=>{
+    const scale=Math.min(2.5,(window.innerWidth*2)/page.getViewport({scale:1}).width);
+    const vp=page.getViewport({scale});
+    const canvas=document.getElementById("c");
+    canvas.width=vp.width;canvas.height=vp.height;
+    return page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise.then(()=>{
+      document.getElementById("msg").style.display="none";
+      canvas.style.display="block";canvas.style.margin="0 auto 16px";
+    });
+  }).catch(()=>{document.getElementById("msg").textContent="Could not load this page. Please check your internet and try again.";});
+}
+</script>
+</body>
+</html>
