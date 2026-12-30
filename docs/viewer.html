@@ -18,7 +18,7 @@
 <canvas id="c" style="display:none"></canvas>
 <script>
 const q=new URLSearchParams(location.search);
-const files={"Sensor.pdf":"Sensor & IoT System","Surveillance_Lab_Reports_Edited.pdf":"Surveillance Security System","Database_Management_Lab_Reports_Edited.pdf":"Database Management"};
+const files={"Sensor.pdf":"Sensor & IoT System","Surveillance_Lab_Reports_Edited.pdf":"Surveillance Security System","Database_Management_Lab_Reports_Edited.pdf":"Database Management","Computer_Networking.pdf":"Computer Networking","Microcontroller_Based_System_Design_and_Development.pdf":"Microcontroller Based System Design & Development"};
 const f=q.get("f"), p=parseInt(q.get("p")||"1",10);
 if(!files[f]||!(p>=1)){document.getElementById("msg").textContent="Page not found.";}
 else{
